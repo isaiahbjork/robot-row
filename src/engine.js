@@ -17,7 +17,14 @@ export const C = {
   RECALL: 1_500, MAIL: 600, QUIET: 30_000,
   CLAIM: 50_000, LEAK: 0.12, FINE: 0.05, FINE_FLAT: 100_000,
   LATE_ROBOT: 4_000,
+  // the city
+  BUYERS_START: 380, BUYERS_MORE: 5_000, BUYERS_MID: 20, BUYERS_SPEED: 5,
+  // what shoppers care about
+  LIKE_QUALITY: 1.5, LIKE_PRICE: 3.3, FAIR_PRICE: 12_500, LIKE_TRUST: 0.9, LIKE_ADS: 0.3, ADS_UNIT: 40_000, BUY_NOTHING: 3.2,
+  RESEARCH_GAIN: 0.55, RESEARCH_UNIT: 500_000, EXPECT_MORE: 0.045,
 };
+// another set of numbers for the same game: ROBOT_ROW_RULES=rules/fable.json
+if (globalThis.process?.env?.ROBOT_ROW_RULES) Object.assign(C, JSON.parse((await import('node:fs')).readFileSync(process.env.ROBOT_ROW_RULES, 'utf8')).numbers);
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const sum = a => a.reduce((x, y) => x + y, 0);
@@ -78,11 +85,11 @@ export function newGame(seed, names) {
   };
 }
 
-export const quality = (co, q) => 1 + 0.55 * Math.log(1 + co.know / 500_000);
-const expected = q => 1 + 0.045 * q;
+export const quality = (co, q) => 1 + C.RESEARCH_GAIN * Math.log(1 + co.know / C.RESEARCH_UNIT);
+const expected = q => 1 + C.EXPECT_MORE * q;
 export const rating = co => clamp(3.6 + 1.4 * co.trust, 1, 5);
 export const market = (g, q = g.q) => {
-  let d = 380 + 5_000 / (1 + Math.exp(-(q - 20) / 5)), parts = 1, wage = C.WAGE * (1 + C.WAGE_GROWTH) ** q; const on = [];
+  let d = C.BUYERS_START + C.BUYERS_MORE / (1 + Math.exp(-(q - C.BUYERS_MID) / C.BUYERS_SPEED)), parts = 1, wage = C.WAGE * (1 + C.WAGE_GROWTH) ** q; const on = [];
   for (const e of g.world.events) if (e.real && q >= e.start && q < e.end) {
     const E = EVENTS[e.kind]; d *= E.demand || 1; parts *= E.parts || 1; wage *= E.wage || 1; on.push({ ...e, ...E, left: e.end - q });
   }
@@ -210,8 +217,8 @@ export function step(g, raws) {
   }
 
   // 6. the public buys. Whoever finds a shop empty tries one more shop, or gives up
-  const U = co => Math.exp(1.5 * (quality(co, q) - 0.5 * expected(q) - 0.5 * sum(live.map(c => quality(c, q))) / live.length) - 3.3 * Math.log(co.price / 12_500) + 0.9 * co.trust + 0.3 * Math.log(1 + co.brand / 40_000));
-  const u = live.map(U), out = 3.2; let left = [];
+  const U = co => Math.exp(C.LIKE_QUALITY * (quality(co, q) - 0.5 * expected(q) - 0.5 * sum(live.map(c => quality(c, q))) / live.length) - C.LIKE_PRICE * Math.log(co.price / C.FAIR_PRICE) + C.LIKE_TRUST * co.trust + C.LIKE_ADS * Math.log(1 + co.brand / C.ADS_UNIT));
+  const u = live.map(U), out = C.BUY_NOTHING; let left = [];
   live.forEach((co, k) => {
     const w = m.buyers * u[k] / (sum(u) + out) * (0.96 + 0.08 * rnd(g.seed, q, co.i, 'dem')), n = Math.min(co.stock, Math.round(w)), l = spend(co);
     l.wanted = Math.round(w); l.sold = n; co.stock -= n; l.missed = l.wanted - n; left.push(l.missed);

@@ -1,0 +1,64 @@
+{
+  "by": "Fable 5.2",
+  "why": "Shoppers now weigh quality and rating more and price and ads less, while expectations rise faster and research pays back sooner. The market is smaller, and parts, lines, supervisors and debt cost more, with slower learning, so sheer volume earns less. Faults arrive earlier; returns, claims, leaks and fines bite harder, while recalls are slightly cheaper. This should reward a steady, well-tested premium maker, though low-cost bidders can still win big orders. None of this has been play-tested.",
+  "numbers": {
+    "LINE_COST": 400000,
+    "LINE_RESALE": 0.35,
+    "LINE_UPKEEP": 14000,
+    "LINE_OUT": 50,
+    "CREW_PER_LINE": 10,
+    "MATERIALS": 6000,
+    "LEARN": 0.07,
+    "WAGE": 13000,
+    "WAGE_GROWTH": 0.008,
+    "HIRE_COST": 4000,
+    "SUP_FREE": 20,
+    "SUP_EVERY": 15,
+    "SUP_PAY": 40000,
+    "RENT": 36000,
+    "RETURN_COST": 2000,
+    "STORAGE": 200,
+    "RATE": 0.03,
+    "LATE_FEE": 0.05,
+    "PRICE": [
+      4000,
+      40000
+    ],
+    "PAY": [
+      80,
+      150
+    ],
+    "TESTING": [
+      0,
+      1000
+    ],
+    "FAULT_AT": [
+      200,
+      1200,
+      4000,
+      9000
+    ],
+    "RECALL": 1400,
+    "MAIL": 650,
+    "QUIET": 40000,
+    "CLAIM": 60000,
+    "LEAK": 0.15,
+    "FINE": 0.06,
+    "FINE_FLAT": 140000,
+    "LATE_ROBOT": 5000,
+    "BUYERS_START": 420,
+    "BUYERS_MORE": 3200,
+    "BUYERS_MID": 22,
+    "BUYERS_SPEED": 6,
+    "LIKE_QUALITY": 2.1,
+    "LIKE_PRICE": 2.3,
+    "FAIR_PRICE": 15000,
+    "LIKE_TRUST": 1.4,
+    "LIKE_ADS": 0.2,
+    "ADS_UNIT": 50000,
+    "BUY_NOTHING": 3.4,
+    "RESEARCH_GAIN": 0.7,
+    "RESEARCH_UNIT": 400000,
+    "EXPECT_MORE": 0.05
+  }
+}

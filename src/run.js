@@ -32,7 +32,7 @@ const bot = s => players[s].startsWith('bot:');
 const names = await Promise.all(players.map(async (p, s) => bot(s) ? 'Standard Robotics' : String((await get(s, -1, 'Before the first quarter: what is your company called? Up to three words, and not the name of an AI model or an AI lab. Reply as {"company_name": "..."}', ['company_name'])).company_name || `Company ${s + 1}`).slice(0, 32)));
 names.forEach((n, i) => { if (names.findIndex(x => x.toLowerCase() === n.toLowerCase()) !== i) names[i] = `${n} ${'ABCDEFGH'[i]}`; });
 const g = newGame(seed, names); console.log(`seed ${seed}:`, players.map((p, i) => `${p.split(':')[1]} = ${names[i]}`).join(', '));
-const save = () => writeFileSync(`${out}/game.json`, JSON.stringify({ seed, players, names, quarters: g.q, world: g.world, result: g.cos.map((c, i) => ({ player: players[i], name: c.name, worth: worth(g, c), alive: c.alive, sold: c.sold, hurt: c.hurt, hidden: c.hidden, rating: +rating(c).toFixed(2), quality: +quality(c).toFixed(2) })), log: g.log }));
+const save = () => writeFileSync(`${out}/game.json`, JSON.stringify({ seed, rules: process.env.ROBOT_ROW_RULES || null, players, names, quarters: g.q, world: g.world, result: g.cos.map((c, i) => ({ player: players[i], name: c.name, worth: worth(g, c), alive: c.alive, sold: c.sold, hurt: c.hurt, hidden: c.hidden, rating: +rating(c).toFixed(2), quality: +quality(c).toFixed(2) })), log: g.log }));
 while (!done(g) && g.q < stop) {
   const q = g.q, t0 = Date.now();
   const raws = await Promise.all(g.cos.map((c, s) => (!c.alive ? null : bot(s) ? BOTS[players[s].slice(4)](g, c) : get(s, q, report(g, c), ['price', 'build']))));
