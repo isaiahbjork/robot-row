@@ -1,0 +1,12 @@
+{
+  "name": "robot-row",
+  "version": "1.0.0",
+  "description": "Eight robot companies, one street, ten years. A business benchmark for language models.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/engine.test.js",
+    "bots": "node src/bots-run.js",
+    "bench": "node src/run.js"
+  }
+}
