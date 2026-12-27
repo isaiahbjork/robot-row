@@ -1,9 +1,9 @@
 import { newGame, step, done, worth, market, forecast, tenderNow, partsCost, loanLimit, quality, rating, supervisors, C } from '../src/engine.js';
 import { when } from '../src/prompt.js';
 const $ = document.querySelector('#app'), usd = n => (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'), M = n => (n < 0 ? '-$' : '$') + (Math.abs(n) >= 1e6 ? (Math.abs(n) / 1e6).toFixed(Math.abs(n) >= 1e7 ? 1 : 2) + 'M' : Math.round(Math.abs(n) / 1e3) + 'K');
-const LOOK = { 'claude-fable-5-2': ['Fable 5.2', '#b79bff'], 'claude-opus-5-6': ['Opus 5.6', '#ff7d4d'], 'claude-opus-5-5': ['Opus 5.5', '#e8a24c'], 'claude-opus-5': ['Opus 5', '#d9604c'], 'claude-sonnet-5-6': ['Sonnet 5.6', '#58b9e6'], 'claude-sonnet-5-5': ['Sonnet 5.5', '#4f8fd6'], 'claude-haiku-5-5': ['Haiku 5.5', '#6cc78f'] };
+const LOOK = { 'claude-fable-5-2': ['Fable 5.2', '#a98bff'], 'claude-opus-5-6': ['Opus 5.6', '#ff7438'], 'claude-opus-5-5': ['Opus 5.5', '#ffc23d'], 'claude-opus-5': ['Opus 5', '#e8456f'], 'claude-sonnet-5-6': ['Sonnet 5.6', '#45bdf0'], 'claude-sonnet-5-5': ['Sonnet 5.5', '#4a6cf0'], 'claude-haiku-5-5': ['Haiku 5.5', '#4fce86'] };
 let G, g, me, my, last, games = [];
-const look = i => (i === me ? ['You', '#ffd35c'] : LOOK[G.players[i]] || [G.players[i], '#888']);
+const look = i => (i === me ? ['You', '#fff4de'] : LOOK[G.players[i]] || [G.players[i], '#888']);
 async function start(id) {
   G = await (await fetch(`games/${id}.json`)).json(); me = G.seat; const names = [...G.names]; names[me] = 'You'; g = newGame(G.seed, names); last = null; G.id = id; G.k = {};
   my = { price: 11_500, build: 60, buy_lines: 0, sell_lines: 0, hire: 0, pay: 100, research: 40_000, testing: 250, ads: 30_000, loan: 0, bid: null, fault: null }; draw();
@@ -41,7 +41,7 @@ function draw() {
     ${range('price', 'Price', last ? `Last quarter the others charged ${usd(Math.min(...foes.map(c => c.price)))} to ${usd(Math.max(...foes.map(c => c.price)))}` : 'What one robot costs a shopper', 6000, 22000, 100, F.price)}
     ${range('build', 'Build', `You can make <span id="cap">${cap}</span>. ${y.stock} in stock. Parts ${usd(partsCost(g, y))} each`, 0, cap, 1, F.build)}
     ${range('buy_lines', 'New lines', `${usd(C.LINE_COST)} each, ready next quarter. You have ${y.lines + y.coming}`, 0, 6, 1, F.buy_lines)}
-    ${range('hire', 'Hire', `${y.crew} workers, 10 per line. ${supervisors(y.crew)} supervisors`, -y.crew, 60, 1, F.hire)}
+    ${range('hire', 'Hire', `${y.crew} workers, 10 per line. ${supervisors(y.crew)} ${supervisors(y.crew) === 1 ? 'supervisor' : 'supervisors'}`, -y.crew, 60, 1, F.hire)}
     ${range('pay', 'Pay', 'Compared with the local wage', C.PAY[0], C.PAY[1], 1, F.pay)}
     ${range('research', 'Research', `Quality ${quality(y).toFixed(2)}, best on the street ${Math.max(...g.cos.filter(c => c.alive).map(c => quality(c))).toFixed(2)}`, 0, big, 5000, F.research)}
     ${range('ads', 'Ads', 'Mostly works this quarter', 0, big, 5000, F.ads)}
